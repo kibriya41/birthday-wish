@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday my Love! 🎂</title>
+  <style>
+    :root {
+      --cake-bottom: #f5d76e;
+      --cake-middle: #f4c95f;
+      --cake-top: #f5d76e;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      color: white;
+      position: relative;
+      padding: 20px 15px;
+    }
+
+    .bg-animation {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    }
+    .particle.pink { background: rgba(255, 105, 180, 0.85); box-shadow: 0 0 12px rgba(255, 105, 180, 0.8); }
+    .particle.glow { background: rgba(255, 240, 180, 0.7); box-shadow: 0 0 15px rgba(255, 220, 100, 0.9); }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(-150px) scale(0.4); opacity: 0.6; }
+      100% { transform: translateY(950px) scale(1.3); opacity: 0; }
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+      max-width: 100%;
+      padding-bottom: 30px; /* extra space at bottom */
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      margin-bottom: 0.6rem;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    p {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;   /* Increased bottom margin for better separation */
+      line-height: 1.65;
+      padding: 0 10px;
+    }
+
+    .cake-container {
+      margin: 40px auto 50px auto;   /* Good padding: 40px above, 50px below the cake */
+      width: 100%;
+      max-width: 320px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .cake {
+      position: relative;
+      width: 100%;
+      max-width: 260px;
+      height: 190px;
+      margin: 0 auto;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 12px 12px 8px 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25),
+                  inset 0 -12px 20px rgba(0,0,0,0.15);
+    }
+
+    .bottom { width: 92%; height: 62px; background: var(--cake-bottom); bottom: 0; }
+    .middle { width: 78%; height: 52px; background: var(--cake-middle); bottom: 55px; }
+    .topLayer { width: 65%; height: 48px; background: var(--cake-top); bottom: 100px; }
+
+    /* Candles - Slow Rise Animation */
+    .candles {
+      position: absolute;
+      width: 100%;
+      bottom: 135px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      z-index: 5;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 62px;
+      background: linear-gradient(#ffebee, #fff);
+      border-radius: 8px 8px 3px 3px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(80px);
+      transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .candle.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .flame {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 28px;
+      background: linear-gradient(#fff700, #ff9800, #ff5722);
+      border-radius: 50% 50% 40% 40%;
+      box-shadow: 0 0 18px #ffeb3b, 0 0 30px #f44336;
+      animation: flicker 0.65s infinite alternate ease-in-out;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .flame::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-4deg); }
+      100% { transform: translateX(-50%) scale(1.2) rotate(5deg); }
+    }
+
+    .btn {
+      padding: 18px 50px;
+      font-size: clamp(1.4rem, 5vw, 1.7rem);
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(45deg, #ff3366, #ffcc00);
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 12px 40px rgba(255, 51, 102, 0.5);
+      transition: all 0.4s ease;
+      margin-top: 15px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .btn:hover {
+      transform: scale(1.05) translateY(-5px);
+      background: linear-gradient(45deg, #ff4d7a, #ffe066);
+    }
+
+    @media (max-width: 480px) {
+      .cake { height: 175px; }
+      .candles { gap: 14px; bottom: 125px; }
+      .candle { height: 56px; width: 13px; }
+      .cake-container { margin: 35px auto 45px auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Heavy Background Animation -->
+  <div class="bg-animation" id="bgAnimation"></div>
+
+  <div class="container">
+    <h1>Happy Birthday! 🎂</h1>
+    <p>Dear [Name],<br>May your day be filled with sweetness and joy just like this cake!</p>
+   
+    <div class="cake-container" id="cakeContainer" style="display: none;">
+      <div class="cake">
+        <!-- Cake Layers -->
+        <div class="layer bottom" id="bottom"></div>
+        <div class="layer middle" id="middle"></div>
+        <div class="layer topLayer" id="topLayer"></div>
+
+        <!-- Candles -->
+        <div class="candles" id="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" id="celebrateBtn">Light the Candles & Celebrate ✨</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    // Heavy Background Particles
+    function createBackgroundParticles() {
+      const bg = document.getElementById('bgAnimation');
+      for (let i = 0; i < 150; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        if (Math.random() > 0.7) particle.classList.add('pink');
+        else if (Math.random() > 0.85) particle.classList.add('glow');
+
+        const size = Math.random() * 9 + 3;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 15 + 8}s`;
+        particle.style.animationDelay = `-${Math.random() * 20}s`;
+        particle.style.opacity = Math.random() * 0.75 + 0.35;
+
+        bg.appendChild(particle);
+      }
+    }
+
+    const button = document.getElementById('celebrateBtn');
+    const cakeContainer = document.getElementById('cakeContainer');
+    const candles = document.querySelectorAll('.candle');
+
+    function launchConfetti() {
+      const colors = ['#ff3366', '#ffcc00', '#a18cd1', '#ff69b4', '#ffffff'];
+      confetti({ particleCount: 220, spread: 100, origin: { y: 0.6 }, colors });
+      setTimeout(() => confetti({ particleCount: 160, angle: 55, spread: 85, origin: { x: 0.15 }, colors }), 300);
+      setTimeout(() => confetti({ particleCount: 160, angle: 125, spread: 85, origin: { x: 0.85 }, colors }), 550);
+    }
+
+    button.addEventListener('click', () => {
+      cakeContainer.style.display = 'block';
+      
+      // Show candles one by one with rising animation
+      candles.forEach((candle, index) => {
+        setTimeout(() => {
+          candle.classList.add('show');
+        }, 300 + (index * 180));
+      });
+
+      // Light flames after candles rise
+      setTimeout(() => {
+        const flames = document.querySelectorAll('.flame');
+        flames.forEach((flame, index) => {
+          setTimeout(() => {
+            flame.style.opacity = '1';
+          }, index * 100);
+        });
+      }, 1400);
+
+      launchConfetti();
+      
+      button.textContent = "Happy Birthday! 🎂🔥";
+      button.style.background = 'linear-gradient(45deg, #4CAF50, #8BC34A)';
+      button.style.transform = 'scale(0.95)';
+      setTimeout(() => button.style.transform = 'scale(1)', 250);
+    });
+
+    // Initialize
+    window.onload = createBackgroundParticles;
+  </script>
+</body>
+</html>
